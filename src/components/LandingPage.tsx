@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { CookieSettingsLink } from "./CookieSettingsLink";
 import { SignInForm } from "@/components/SignInForm";
 import { Logo } from "@/components/Logo";
 import { WaitlistForm } from "@/components/WaitlistForm";
@@ -242,7 +243,7 @@ export async function LandingPage() {
           background: "var(--surface)",
         }}
       >
-        <a href="/etsy-fee-calculator">Etsy fee calculator</a> · <a href="/etsy-seller-fees">Etsy seller fees</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+        <a href="/etsy-fee-calculator">Etsy fee calculator</a> · <a href="/etsy-seller-fees">Etsy seller fees</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <CookieSettingsLink />
       <p style={{ margin: "10px auto 0", maxWidth: 640 }}>
         The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.
       </p>

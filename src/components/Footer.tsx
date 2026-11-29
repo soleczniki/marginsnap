@@ -1,3 +1,5 @@
+import { CookieSettingsLink } from "./CookieSettingsLink";
+
 // Shared footer for every signed-in page (2026-09-23, Bogdan's request —
 // "the footer is gone in mobile whenever you are already inside of the
 // dashboard... it has to be there all the time"). There actually was no
@@ -19,7 +21,7 @@ export function Footer() {
         background: "var(--surface)",
       }}
     >
-      <a href="/etsy-fee-calculator">Etsy fee calculator</a> · <a href="/etsy-seller-fees">Etsy seller fees</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+      <a href="/etsy-fee-calculator">Etsy fee calculator</a> · <a href="/etsy-seller-fees">Etsy seller fees</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <CookieSettingsLink />
       <p style={{ margin: "10px auto 0", maxWidth: 640 }}>
         The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.
       </p>

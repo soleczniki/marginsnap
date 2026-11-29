@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
     <>
       <LegalShell>
       <h1>MarginSnap Privacy Policy</h1>
-      <p><em>Last updated: October 22, 2026</em></p>
+      <p><em>Last updated: November 29, 2026</em></p>
       <p>
         MarginSnap is operated by <strong>Lenis res, MB</strong>, a company
         registered in Lithuania (company code 302896460), registered address Antakalnio g. 17,
@@ -21,13 +21,13 @@ export default function PrivacyPolicy() {
       </p>
 
       <h2>1. What we collect</h2>
-      <p>Your account email (magic-link sign-in, no password stored). If you join the waiting list, the email you give there, used only to tell you when a spot opens. Your Etsy shop&rsquo;s OAuth tokens, encrypted at rest. Your shop&rsquo;s listing titles/SKUs and order history (dates, items, amounts and Etsy fees), synced from Etsy. We do not store your buyers&rsquo; names, email addresses or shipping addresses. The cost-of-goods figures you enter yourself. Billing status from Stripe (never your card number). Standard server logs.</p>
+      <p>Your account email (magic-link sign-in, no password stored). If you join the waiting list, the email you give there, used only to tell you when a spot opens. Your Etsy shop&rsquo;s OAuth tokens, encrypted at rest. Your shop&rsquo;s listing titles/SKUs and order history (dates, items, amounts and Etsy fees), synced from Etsy. We do not store your buyers&rsquo; names, email addresses or shipping addresses. The cost-of-goods figures you enter yourself. Billing status from Stripe (never your card number). Standard server logs. If you accept analytics cookies on our website, Google Analytics also records which pages you visit, roughly where you are (country/city level), and what device and browser you use.</p>
 
       <h2>2. Why we use it</h2>
       <p>Only to run MarginSnap for you — sync and display your profit data, process your subscription, and support you if you ask. We never sell your data or use it to train any model.</p>
 
       <h2>3. Who else sees it</h2>
-      <p>Etsy, Inc. (source of your data), Stripe (billing), Vercel Inc. (hosting), Supabase (database), Resend (sends the magic-link sign-in emails). No advertisers, no data brokers.</p>
+      <p>Etsy, Inc. (source of your data), Stripe (billing), Vercel Inc. (hosting), Supabase (database), Resend (sends the magic-link sign-in emails), and Google (Google Analytics, only if you accept analytics cookies). No advertisers, no data brokers.</p>
 
       <h2>4. Storage and retention</h2>
       <p>Kept while your account is active. Disconnecting your shop stops new syncing immediately. Deleting your account removes your data within 30 days, except billing records we must keep by law.</p>
@@ -44,7 +44,10 @@ export default function PrivacyPolicy() {
       <h2>8. Changes</h2>
       <p>Active users are notified by email before a material change takes effect.</p>
 
-      <h2>9. Contact</h2>
+      <h2>9. Cookies and analytics</h2>
+      <p>We use essential cookies to keep you signed in. We use Google Analytics to count visits and see which pages are useful, but only if you press Accept in the cookie banner; nothing from Google loads before that. You can change your choice at any time with the &ldquo;Cookie settings&rdquo; link in the footer. Analytics data is used only to improve MarginSnap and is not used for advertising. Google may process it outside the EU under its standard safeguards.</p>
+
+      <h2>10. Contact</h2>
       <p>Lenis res, MB - Antakalnio g. 17, Vilnius, Lithuania · <a href="mailto:hello@marginsnap.app">hello@marginsnap.app</a></p>
       </LegalShell>
     </>
