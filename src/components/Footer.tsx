@@ -20,6 +20,9 @@ export function Footer() {
       }}
     >
       <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+      <p style={{ margin: "10px auto 0", maxWidth: 640 }}>
+        The term &ldquo;Etsy&rdquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.
+      </p>
     </footer>
   );
 }

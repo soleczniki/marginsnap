@@ -854,3 +854,14 @@ report.
 - Public POST /api/waitlist (honeypot, 100 new entries per 10 min cap, always answers ok). Table "waitlist" (model WaitlistEntry): waiting / invited / joined; joined is set in events.createUser.
 - Admin page /admin/waitlist: mode, spots taken with breakdown, invite by email, invite / re-send / remove per row.
 - Commercial Access from Etsy is needed before more than 5 shops can connect; after approval set SIGNUPS_OPEN=true.
+
+## Stripe tax, invoices and customer portal (2026-10-29)
+
+- Seller: Lenis res, MB (company code 302896460, VAT LT100007253217), Antakalnio g. 17, Vilnius. Stripe Tax Basic, registration Lithuania, type VAT, "Small Seller (EU)" (home-country VAT for EU consumers under the EUR 10,000 cross-border limit), collecting since 2026-10-28. Not registered for OSS; revisit when non-Lithuanian EU consumer sales approach EUR 8,000 per year.
+- Checkout uses automatic tax only when `STRIPE_AUTOMATIC_TAX=true` in Vercel (stored as Secret). Behaviour verified: Lithuanian consumer 21% VAT; EU business with a valid non-LT VAT ID and matching billing country 0% reverse charge; LT VAT ID with LT address 21%; non-EU no VAT. Stripe decides by billing address.
+- Price: 9.99 USD per month excl. VAT. Invoices are in USD, the VAT amount is also shown in EUR (Stripe's own rate, close to the ECB rate; `filing_exchange_rate` is in the Tax itemized export).
+- Invoice numbering: one account-wide series, prefix D80OZBD7 (D80OZBD7-0001 ...). Credit notes are `<invoice>-CN-01` and reference the original invoice. Account Tax ID (LT VAT) is set as default so the VAT number prints. Company code is printed through Settings > Business > Public details (customer support address, line 1).
+- Refunds are issued as credit notes with a refund to the original payment method. The first three live invoices (D80OZBD7-0001 to -0003) were own test payments, all refunded with credit notes; they are real documents in the series and were sent to the accountant.
+- Customer portal (billing.stripe.com) is configured: invoice history, payment methods, cancel at end of billing period (with reason), name, billing address and phone editable (enable Tax ID there too so business buyers can add a VAT ID), plan switching off. `/api/stripe/portal` sends subscribers there.
+- Accounting: new Rivile project MSNAP. Each month send the accountant the Stripe Tax itemized export (Tax > Locations > Export transactions) by the 20th. VAT return FR0600 (line 11 and 29 for 21% sales, line 20 for supplies outside Lithuania); EU business buyers also go in FR0564 (line 18) by the 25th.
+- Privacy: orders store only dates, items, amounts and fees. No buyer names, emails or addresses are stored (stated in /privacy).
