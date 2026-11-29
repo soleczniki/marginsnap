@@ -16,14 +16,29 @@ import { useMemo, useState } from "react";
 // The regulatory operating fee differs per country, so it is a free input
 // that defaults to 0. Sales tax and VAT on fees are not modelled.
 
-type Region = { label: string; sym: string; pp: number; fixed: number };
+type Region = { label: string; cur: string; pp: number; fixed: number };
 
+// Region = where the Etsy payout bank account is. It sets the default
+// payment processing rate and currency; both can be changed afterwards.
 const REGIONS: Record<string, Region> = {
-  us: { label: "United States", sym: "$", pp: 3, fixed: 0.25 },
-  uk: { label: "United Kingdom", sym: "£", pp: 4, fixed: 0.2 },
-  eu: { label: "Eurozone (incl. Germany, France, Lithuania)", sym: "€", pp: 4, fixed: 0.3 },
-  ca: { label: "Canada (domestic)", sym: "CA$", pp: 3, fixed: 0.25 },
-  au: { label: "Australia (domestic)", sym: "A$", pp: 3, fixed: 0.25 },
+  us: { label: "United States", cur: "USD", pp: 3, fixed: 0.25 },
+  uk: { label: "United Kingdom", cur: "GBP", pp: 4, fixed: 0.2 },
+  eu: { label: "Eurozone", cur: "EUR", pp: 4, fixed: 0.3 },
+  ca: { label: "Canada (domestic)", cur: "CAD", pp: 3, fixed: 0.25 },
+  au: { label: "Australia (domestic)", cur: "AUD", pp: 3, fixed: 0.25 },
+};
+
+// Display symbol only: the calculator does not convert between currencies.
+const CURRENCIES: Record<string, string> = {
+  USD: "$",
+  EUR: "€",
+  GBP: "£",
+  CAD: "CA$",
+  AUD: "A$",
+  NZD: "NZ$",
+  CHF: "CHF ",
+  SEK: "SEK ",
+  PLN: "PLN ",
 };
 
 const TRANSACTION_RATE = 6.5;
@@ -116,6 +131,9 @@ function Row({
 
 export function EtsyFeeCalculator() {
   const [region, setRegion] = useState("us");
+  const [currency, setCurrency] = useState("USD");
+  const [ppRate, setPpRate] = useState("3");
+  const [ppFixed, setPpFixed] = useState("0.25");
   const [price, setPrice] = useState("30");
   const [shipCharged, setShipCharged] = useState("5");
   const [itemCost, setItemCost] = useState("8");
@@ -127,14 +145,22 @@ export function EtsyFeeCalculator() {
   const [offsiteRate, setOffsiteRate] = useState("15");
   const [targetMargin, setTargetMargin] = useState("30");
 
-  const r = REGIONS[region];
+  function chooseRegion(key: string) {
+    const reg = REGIONS[key];
+    setRegion(key);
+    setCurrency(reg.cur);
+    setPpRate(String(reg.pp));
+    setPpFixed(String(reg.fixed));
+  }
 
   const out = useMemo(() => {
     const p = num(price);
     const s = num(shipCharged);
     const total = p + s;
     const tx = (total * TRANSACTION_RATE) / 100;
-    const pp = total > 0 ? (total * r.pp) / 100 + r.fixed : 0;
+    const ppPct = num(ppRate);
+    const ppFix = num(ppFixed);
+    const pp = total > 0 ? (total * ppPct) / 100 + ppFix : 0;
     const reg = (total * num(regRate)) / 100;
     const listing = num(listingFee);
     const offRate = offsiteRate === "12" ? 12 : 15;
@@ -146,39 +172,63 @@ export function EtsyFeeCalculator() {
 
     // Price needed for the target margin: revenue R satisfies
     // R * (1 - percentage fees - margin) = fixed amounts + your costs.
-    const rates = (TRANSACTION_RATE + r.pp + num(regRate) + (offsite ? offRate : 0)) / 100;
+    const rates = (TRANSACTION_RATE + ppPct + num(regRate) + (offsite ? offRate : 0)) / 100;
     const m = Math.min(num(targetMargin), 95) / 100;
     const denom = 1 - rates - m;
-    const fixedAmounts = r.fixed + listing + yourCosts;
+    const fixedAmounts = ppFix + listing + yourCosts;
     const targetTotal = denom > 0 ? fixedAmounts / denom : null;
     const targetPrice = targetTotal === null ? null : Math.max(targetTotal - s, 0);
 
     return { total, tx, pp, reg, listing, off, etsyFees, yourCosts, profit, margin, targetPrice };
-  }, [r, price, shipCharged, itemCost, shipCost, adSpend, listingFee, regRate, offsite, offsiteRate, targetMargin]);
+  }, [ppRate, ppFixed, price, shipCharged, itemCost, shipCost, adSpend, listingFee, regRate, offsite, offsiteRate, targetMargin]);
 
-  const sym = r.sym;
+  const sym = CURRENCIES[currency] ?? `${currency} `;
   const profitTone = out.profit >= 0 ? "good" : "bad";
 
   return (
     <div className="card" style={{ padding: "22px 22px 18px" }}>
-      <label style={{ display: "block", fontSize: "0.88rem", fontWeight: 600, marginBottom: 14 }}>
-        Where is your Etsy payout bank account?
-        <select
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
-          style={{ ...fieldStyle, marginTop: 4 }}
-        >
-          {Object.entries(REGIONS).map(([key, reg]) => (
-            <option key={key} value={key}>
-              {reg.label}
-            </option>
-          ))}
-        </select>
-        <span style={{ display: "block", fontWeight: 400, color: "var(--muted)", fontSize: "0.78rem", marginTop: 3 }}>
-          Sets the payment processing rate ({r.pp}% + {sym}
-          {r.fixed.toFixed(2)} per order). All amounts below use {sym}.
-        </span>
-      </label>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+          gap: 14,
+          marginBottom: 6,
+        }}
+      >
+        <label style={{ display: "block", fontSize: "0.88rem", fontWeight: 600 }}>
+          Where is your Etsy payout bank account?
+          <select
+            value={region}
+            onChange={(e) => chooseRegion(e.target.value)}
+            style={{ ...fieldStyle, marginTop: 4 }}
+          >
+            {Object.entries(REGIONS).map(([key, reg]) => (
+              <option key={key} value={key}>
+                {reg.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label style={{ display: "block", fontSize: "0.88rem", fontWeight: 600 }}>
+          Currency
+          <select
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+            style={{ ...fieldStyle, marginTop: 4 }}
+          >
+            {Object.keys(CURRENCIES).map((code) => (
+              <option key={code} value={code}>
+                {code}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p style={{ color: "var(--muted)", fontSize: "0.78rem", margin: "0 0 14px" }}>
+        The region sets the default payment processing rate. Change the currency or the rate below if yours differs
+        (check your Etsy payment settings). The calculator does not convert currencies: enter every amount in the
+        currency you pick.
+      </p>
 
       <div
         style={{
@@ -198,7 +248,15 @@ export function EtsyFeeCalculator() {
           value={listingFee}
           onChange={setListingFee}
           suffix={sym}
-          hint="Etsy charges 0.20 USD per listing and per extra item sold."
+          hint="Etsy charges 0.20 USD per listing and per extra item sold. Enter the equivalent in your currency."
+        />
+        <Field label="Payment processing rate" value={ppRate} onChange={setPpRate} suffix="%" />
+        <Field
+          label="Payment processing fixed fee"
+          value={ppFixed}
+          onChange={setPpFixed}
+          suffix={sym}
+          hint="Per order, in your currency."
         />
         <Field
           label="Regulatory operating fee"
@@ -270,8 +328,8 @@ export function EtsyFeeCalculator() {
 
       <p style={{ color: "var(--muted)", fontSize: "0.78rem", margin: "14px 0 0" }}>
         Estimate only. Margin is profit divided by what the buyer pays for the item plus shipping. Sales tax, VAT on
-        Etsy fees, currency conversion and gift wrap are not included. Offsite Ads fee is capped at {sym}
-        {OFFSITE_CAP} per order.
+        Etsy fees, currency conversion and gift wrap are not included. Offsite Ads fee is capped at {OFFSITE_CAP} USD per order
+        (applied here as {OFFSITE_CAP} in your currency).
       </p>
     </div>
   );
