@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { prisma } from "@/lib/db";
+import { notifyAdmin } from "@/lib/email";
 
 // Keeps User.subscriptionStatus/stripeCustomerId/subscriptionPriceId in
 // sync with Stripe (2026-09-17) — this route didn't exist before, so
@@ -38,10 +39,11 @@ export async function POST(request: Request) {
       const session = event.data.object as Stripe.Checkout.Session;
       const userId = session.client_reference_id;
       if (userId && session.customer) {
-        await prisma.user.update({
+        const paid = await prisma.user.update({
           where: { id: userId },
           data: { stripeCustomerId: session.customer as string, subscriptionStatus: "active" },
         });
+        await notifyAdmin("New paying subscriber", `New paying subscriber: ${paid.email ?? userId}`);
       }
       break;
     }

@@ -65,6 +65,10 @@ export function SignInForm({
   const [denied, setDenied] = useState(false);
   const [failed, setFailed] = useState(false);
   const [exists, setExists] = useState(false);
+  // Guards against a double click or Enter plus click sending two emails
+  // (2026-11-29): the sign-up check below takes a moment, so without this a
+  // second submit slips in before the "sent" state appears.
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!sent || secondsLeft <= 0) return;
@@ -74,6 +78,16 @@ export function SignInForm({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      await submitEmail();
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function submitEmail() {
     setFailed(false);
     setExists(false);
     // Sign-up form: an email that already has an account is not accepted
@@ -195,7 +209,7 @@ export function SignInForm({
                 color: "var(--ink)",
               }}
             />
-            <button type="submit" className="button-accent">
+            <button type="submit" className="button-accent" disabled={submitting}>
               {submitLabel}
             </button>
           </div>

@@ -62,6 +62,9 @@ export async function LandingPage() {
              used to anchor to #start, the bottom "Start your free trial"
              signup form, which read wrong for someone who already has an
              account. See src/app/auth/signin/page.tsx. */}
+          <a href="/etsy-fee-calculator" style={{ fontSize: "0.85rem", fontWeight: 600, padding: "7px 14px", border: "1.5px solid var(--accent)", borderRadius: 8, color: "var(--accent)", whiteSpace: "nowrap" }}>
+            Free fee calculator
+          </a>
           <a href="/auth/signin" style={{ fontSize: "0.9rem", color: "var(--muted)" }}>
             Sign in
           </a>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { normalizeEmail } from "@/lib/waitlist";
+import { notifyAdmin } from "@/lib/email";
 
 // Public: join the closed-beta waiting list (2026-10-28). Always answers
 // {ok:true} for a valid email, whether or not it was already on the list,
@@ -23,6 +24,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Too many requests right now - please try again later." }, { status: 429 });
   }
 
+  const already = await prisma.waitlistEntry.findUnique({ where: { email }, select: { id: true } });
   await prisma.waitlistEntry.upsert({ where: { email }, update: {}, create: { email } });
+  if (!already) await notifyAdmin("New waiting list entry", `New waiting list entry: ${email}`);
   return NextResponse.json({ ok: true });
 }

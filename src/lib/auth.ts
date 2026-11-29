@@ -4,6 +4,7 @@ import EmailProvider from "next-auth/providers/email";
 import nodemailer from "nodemailer";
 import { prisma } from "./db";
 import { isBetaClosed } from "./beta";
+import { notifyAdmin } from "./email";
 
 // Email magic-link auth (Blueprint decision: "no password reset flow to
 // build; matches the fast, no-friction pitch"). Needs a real SMTP/email API
@@ -127,6 +128,8 @@ export const authOptions: NextAuthOptions = {
         where: { id: user.id },
         data: { trialEndsAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) },
       });
+      // Tell the owner (best-effort, never blocks sign-up).
+      if (user.email) await notifyAdmin("New sign-up", `New MarginSnap sign-up: ${user.email}`);
       // Waiting list: mark the invited person as joined (best-effort).
       if (user.email) {
         await prisma.waitlistEntry

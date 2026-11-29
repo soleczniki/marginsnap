@@ -33,3 +33,17 @@ export async function sendEmail(
     ...(options?.replyTo ? { replyTo: options.replyTo } : {}),
   });
 }
+
+// Admin alert (2026-11-29, Bogdan's request): a short email to the owner when
+// someone signs up, joins the waiting list or starts paying. Best-effort on
+// purpose: it never throws, so a mail problem cannot break sign-up or the
+// Stripe webhook. Goes to the same inbox as the feedback notifications.
+export async function notifyAdmin(subject: string, line: string): Promise<void> {
+  try {
+    const to = process.env.FEEDBACK_NOTIFY_EMAIL ?? "hello@marginsnap.app";
+    const safe = line.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);
+    await sendEmail(to, `[MarginSnap] ${subject}`, `<p style="font-family:Arial,sans-serif">${safe}</p>`, line);
+  } catch (err) {
+    console.error("notifyAdmin failed", err);
+  }
+}
