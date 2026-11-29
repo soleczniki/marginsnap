@@ -1,32 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { OFFSITE_CAP, OFFSITE_RATE, OFFSITE_RATE_LOW, REGIONS, TRANSACTION_RATE } from "@/lib/etsyFees";
 
 // Free Etsy fee and profit calculator (2026-11-29). Public, no sign-in, runs
 // entirely in the browser: nothing typed here is sent anywhere.
 //
-// Fee figures come from Etsy's own Fees & Payments Policy and Etsy Payments
-// Policy (checked November 2026):
-//   - transaction fee 6.5% of item price + shipping (+ gift wrap)
-//   - listing fee 0.20 USD
-//   - Offsite Ads 15%, or 12% once the shop passed 10,000 USD in the prior
-//     365 days, capped at 100 USD per attributed order
-//   - payment processing: percentage + fixed amount that depends on the
-//     seller's bank-account country (presets below)
-// The regulatory operating fee differs per country, so it is a free input
-// that defaults to 0. Sales tax and VAT on fees are not modelled.
-
-type Region = { label: string; cur: string; pp: number; fixed: number };
-
-// Region = where the Etsy payout bank account is. It sets the default
-// payment processing rate and currency; both can be changed afterwards.
-const REGIONS: Record<string, Region> = {
-  us: { label: "United States", cur: "USD", pp: 3, fixed: 0.25 },
-  uk: { label: "United Kingdom", cur: "GBP", pp: 4, fixed: 0.2 },
-  eu: { label: "Eurozone", cur: "EUR", pp: 4, fixed: 0.3 },
-  ca: { label: "Canada (domestic)", cur: "CAD", pp: 3, fixed: 0.25 },
-  au: { label: "Australia (domestic)", cur: "AUD", pp: 3, fixed: 0.25 },
-};
+// Fee figures live in src/lib/etsyFees.ts (single source of truth, checked
+// monthly against Etsy's official policies). The regulatory operating fee
+// differs per country, so it is a free input that defaults to 0. Sales tax
+// and VAT on fees are not modelled.
 
 // Display symbol only: the calculator does not convert between currencies.
 const CURRENCIES: Record<string, string> = {
@@ -41,8 +24,6 @@ const CURRENCIES: Record<string, string> = {
   PLN: "PLN ",
 };
 
-const TRANSACTION_RATE = 6.5;
-const OFFSITE_CAP = 100;
 
 function num(s: string): number {
   const v = parseFloat(s.replace(",", "."));
@@ -142,7 +123,7 @@ export function EtsyFeeCalculator() {
   const [listingFee, setListingFee] = useState("0.20");
   const [regRate, setRegRate] = useState("0");
   const [offsite, setOffsite] = useState(false);
-  const [offsiteRate, setOffsiteRate] = useState("15");
+  const [offsiteRate, setOffsiteRate] = useState(String(OFFSITE_RATE));
   const [targetMargin, setTargetMargin] = useState("30");
 
   function chooseRegion(key: string) {
@@ -163,7 +144,7 @@ export function EtsyFeeCalculator() {
     const pp = total > 0 ? (total * ppPct) / 100 + ppFix : 0;
     const reg = (total * num(regRate)) / 100;
     const listing = num(listingFee);
-    const offRate = offsiteRate === "12" ? 12 : 15;
+    const offRate = offsiteRate === String(OFFSITE_RATE_LOW) ? OFFSITE_RATE_LOW : OFFSITE_RATE;
     const off = offsite ? Math.min((total * offRate) / 100, OFFSITE_CAP) : 0;
     const etsyFees = tx + pp + reg + listing + off;
     const yourCosts = num(itemCost) + num(shipCost) + num(adSpend);
@@ -280,8 +261,8 @@ export function EtsyFeeCalculator() {
               onChange={(e) => setOffsiteRate(e.target.value)}
               style={{ ...fieldStyle, width: "auto", padding: "5px 8px" }}
             >
-              <option value="15">15% (standard)</option>
-              <option value="12">12% (shop over 10,000 USD sales in 365 days)</option>
+              <option value={String(OFFSITE_RATE)}>{OFFSITE_RATE}% (standard)</option>
+              <option value={String(OFFSITE_RATE_LOW)}>{OFFSITE_RATE_LOW}% (shop over 10,000 USD sales in 365 days)</option>
             </select>
           </label>
         )}

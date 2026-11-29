@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PublicNav } from "@/components/PublicNav";
 import { Footer } from "@/components/Footer";
 import { EtsyFeeCalculator } from "@/components/EtsyFeeCalculator";
+import { FEES_CHECKED, FEES_YEAR } from "@/lib/etsyFees";
 
 // Free public calculator page (2026-11-29). Exists to bring Etsy sellers in
 // from search ("Etsy fee calculator", "Etsy profit calculator") and lead them
@@ -10,12 +11,12 @@ import { EtsyFeeCalculator } from "@/components/EtsyFeeCalculator";
 // fee change, and update this table and EtsyFeeCalculator.tsx together.
 
 export const metadata: Metadata = {
-  title: "Etsy Fee Calculator 2026: Profit Per Sale After Fees | MarginSnap",
+  title: `Etsy Fee Calculator ${FEES_YEAR}: Profit Per Sale After Fees | MarginSnap`,
   description:
     "Free Etsy fee and profit calculator. Enter your price, shipping and costs to see transaction, payment processing, listing and Offsite Ads fees and what you really keep per sale.",
   alternates: { canonical: "https://www.marginsnap.app/etsy-fee-calculator" },
   openGraph: {
-    title: "Etsy Fee Calculator 2026: Profit Per Sale After Fees",
+    title: `Etsy Fee Calculator ${FEES_YEAR}: Profit Per Sale After Fees`,
     description: "See what you really keep per Etsy sale after every fee. Free, no sign-up.",
     url: "https://www.marginsnap.app/etsy-fee-calculator",
     type: "website",
@@ -50,10 +51,10 @@ export default function EtsyFeeCalculatorPage() {
           </a>
         </section>
 
-        <h2 style={{ marginTop: 40, fontSize: "1.35rem" }}>Etsy seller fees in 2026</h2>
+        <h2 style={{ marginTop: 40, fontSize: "1.35rem" }}>Etsy seller fees in {FEES_YEAR}</h2>
         <p>
           These are the fees the calculator uses, taken from Etsy&rsquo;s own Fees &amp; Payments Policy and Etsy Payments
-          Policy (checked November 2026). Amounts exclude VAT on fees, which Etsy applies in some countries.
+          Policy (checked {FEES_CHECKED}). Amounts exclude VAT on fees, which Etsy applies in some countries.
         </p>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem" }}>
@@ -106,6 +107,11 @@ export default function EtsyFeeCalculatorPage() {
             </tbody>
           </table>
         </div>
+
+        <p>
+          Want the full picture of every fee, by country, with a worked example? Read the{" "}
+          <a href="/etsy-seller-fees">Etsy seller fees guide</a>.
+        </p>
 
         <h2 style={{ marginTop: 40, fontSize: "1.35rem" }}>Common questions</h2>
         <h3 style={{ fontSize: "1.05rem", marginBottom: 4 }}>How much does Etsy take from each sale?</h3>
