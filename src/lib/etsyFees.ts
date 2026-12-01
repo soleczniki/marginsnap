@@ -9,7 +9,7 @@
 // Every page title, table and example reads from here.
 
 export const FEES_YEAR = 2026;
-export const FEES_CHECKED = "November 2026";
+export const FEES_CHECKED = "December 2026";
 
 export const TRANSACTION_RATE = 6.5; // % of item price + shipping + gift wrap
 export const LISTING_FEE_USD = 0.2;

@@ -226,7 +226,7 @@ export default function EtsySellerFeesPage() {
           charges {OFFSITE_RATE}% of that order, or {OFFSITE_RATE_LOW}% if your shop has passed{" "}
           {OFFSITE_THRESHOLD_USD.toLocaleString("en-US")} USD of sales in the past 365 days. The fee is capped at{" "}
           {OFFSITE_CAP} USD per order. It comes on top of the other fees, so an ad order can lose most of its margin.
-          Check Etsy&rsquo;s policy to see whether you can opt out at your shop&rsquo;s sales level.
+          Shops that have not yet passed {OFFSITE_THRESHOLD_USD.toLocaleString("en-US")} USD of sales in any 365 days can opt out. Once a shop reaches that level, Offsite Ads are required at {OFFSITE_RATE_LOW}% for the life of the shop.
         </p>
 
         <h2 style={h2}>Fees that catch sellers out</h2>
