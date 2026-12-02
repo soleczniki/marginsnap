@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/money";
 import { stripe } from "@/lib/stripe";
 import { AdminHeader } from "@/components/AdminHeader";
 import { AdminToggle } from "@/components/AdminToggle";
+import { DeleteUserButton } from "@/components/DeleteUserButton";
 import { Footer } from "@/components/Footer";
 
 const sectionTitleStyle: CSSProperties = { fontSize: "1rem", marginBottom: 14 };
@@ -232,6 +233,16 @@ export default async function AdminUserDetailPage({ params }: { params: { id: st
               Grants this account access to /admin. Doesn&rsquo;t affect their billing or their own dashboard.
             </p>
             <AdminToggle userId={user.id} initialValue={user.isAdmin} />
+          </div>
+        )}
+
+        {viewerIsSuperAdmin && !isSuper && (
+          <div className="card" style={{ marginTop: 20 }}>
+            <h2 style={sectionTitleStyle}>Delete user</h2>
+            <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: 12 }}>
+              Permanently removes this account with its shop, listings and orders. Not available while a subscription is live.
+            </p>
+            <DeleteUserButton userId={user.id} email={user.email ?? "this user"} />
           </div>
         )}
       </main>
