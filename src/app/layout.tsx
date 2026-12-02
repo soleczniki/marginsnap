@@ -6,6 +6,8 @@ export const metadata: Metadata = {
   title: "MarginSnap",
   description: "See what you actually made on that sale, in the time it takes to wrap the package.",
   manifest: "/manifest.json",
+  // Pinterest domain claim for marginsnap.app
+  other: { "p:domain_verify": "044abd22cfd08c132a169d91bce177b5" },
   // Browser tab icon (2026-09-17 — was showing the default globe since
   // nothing here ever pointed the browser at one). favicon.ico under
   // src/app/ is picked up automatically by Next's App Router for the
