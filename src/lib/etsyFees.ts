@@ -31,6 +31,21 @@ export const REGIONS: Record<string, Region> = {
   au: { label: "Australia (domestic)", cur: "AUD", pp: 3, fixed: 0.25 },
 };
 
+// Regulatory operating fee by seller country, percent of item price plus shipping
+// (and gift wrap). Source: Etsy help article "What is a Regulatory Operating Fee",
+// checked December 2026. Countries not listed pay none.
+export const REGULATORY_FEES: { country: string; rate: number }[] = [
+  { country: "Canada", rate: 0.5 },
+  { country: "France", rate: 1.14 },
+  { country: "Hungary", rate: 1.97 },
+  { country: "India", rate: 0.05 },
+  { country: "Italy", rate: 0.8 },
+  { country: "Spain", rate: 0.88 },
+  { country: "Türkiye", rate: 1.67 },
+  { country: "United Kingdom", rate: 0.48 },
+  { country: "Vietnam", rate: 1.24 },
+];
+
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
 // Worked example for the guide page, US seller, no ads, no sales tax.

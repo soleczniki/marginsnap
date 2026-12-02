@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { OFFSITE_CAP, OFFSITE_RATE, OFFSITE_RATE_LOW, REGIONS, TRANSACTION_RATE } from "@/lib/etsyFees";
+import { OFFSITE_CAP, OFFSITE_RATE, OFFSITE_RATE_LOW, REGIONS, REGULATORY_FEES, TRANSACTION_RATE } from "@/lib/etsyFees";
 
 // Free Etsy fee and profit calculator (2026-11-29). Public, no sign-in, runs
 // entirely in the browser: nothing typed here is sent anywhere.
 //
 // Fee figures live in src/lib/etsyFees.ts (single source of truth, checked
 // monthly against Etsy's official policies). The regulatory operating fee
-// differs per country, so it is a free input that defaults to 0. Sales tax
+// differs per country: pick your country to fill it in, or type your own rate. Sales tax
 // and VAT on fees are not modelled.
 
 // Display symbol only: the calculator does not convert between currencies.
@@ -239,12 +239,30 @@ export function EtsyFeeCalculator() {
           suffix={sym}
           hint="Per order, in your currency."
         />
+        <label style={{ display: "block", fontSize: "0.9rem" }}>
+          <span style={{ display: "block", marginBottom: 4 }}>Your shop country (regulatory fee)</span>
+          <select
+            value={REGULATORY_FEES.find((r) => String(r.rate) === regRate)?.country ?? "other"}
+            onChange={(e) => {
+              const hit = REGULATORY_FEES.find((r) => r.country === e.target.value);
+              setRegRate(hit ? String(hit.rate) : "0");
+            }}
+            style={{ width: "100%", padding: "8px 10px", fontSize: "1rem" }}
+          >
+            <option value="other">None / other country (0%)</option>
+            {REGULATORY_FEES.map((r) => (
+              <option key={r.country} value={r.country}>
+                {r.country} ({r.rate}%)
+              </option>
+            ))}
+          </select>
+        </label>
         <Field
           label="Regulatory operating fee"
           value={regRate}
           onChange={setRegRate}
           suffix="%"
-          hint="Charged in some countries only. Check your Etsy payment account; leave 0 if you pay none."
+          hint="Charged in some countries only. Picking your country fills this in; leave 0 if you pay none."
         />
       </div>
 

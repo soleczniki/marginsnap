@@ -12,6 +12,7 @@ import {
   OFFSITE_RATE_LOW,
   OFFSITE_THRESHOLD_USD,
   REGIONS,
+  REGULATORY_FEES,
   TRANSACTION_RATE,
   exampleOrder,
 } from "@/lib/etsyFees";
@@ -243,8 +244,9 @@ export default function EtsySellerFeesPage() {
           {CURRENCY_CONVERSION}%.
         </p>
         <p>
-          <strong>Regulatory operating fee.</strong> A small percentage charged in some countries only. Look in your
-          Etsy payment account to see whether you pay it.
+          <strong>Regulatory operating fee.</strong> A small percentage of the item price plus shipping, charged in
+          some countries only. Current rates: {REGULATORY_FEES.map((r) => `${r.country} ${r.rate}%`).join(", ")}. Shops in
+          the United States, Australia and other countries not listed pay none.
         </p>
 
         <h2 style={h2}>Work it out for your own order</h2>
