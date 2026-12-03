@@ -22,8 +22,8 @@ const EBAY_ORDER_FEE_BREAK_USD = 10;
 const EBAY_FREE_LISTINGS = 250;
 const EBAY_EXTRA_LISTING_USD = 0.35;
 
-const title = `Etsy vs eBay Fees ${FEES_YEAR}: Which Takes Less Per Sale? | MarginSnap`;
-const description = `Etsy vs eBay fees compared on the same order: Etsy's ${TRANSACTION_RATE}% transaction fee, processing and listing fee against eBay's ${EBAY_FVF_PCT}% final value fee and per-order fee.`;
+const title = `Etsy vs eBay Fees ${FEES_YEAR}: Cost Per Sale | MarginSnap`;
+const description = `Etsy vs eBay fees on the same order: Etsy's ${TRANSACTION_RATE}% transaction fee, processing and listing fee against eBay's ${EBAY_FVF_PCT}% final value fee and per-order fee.`;
 
 export const metadata: Metadata = {
   title,

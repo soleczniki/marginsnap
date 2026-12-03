@@ -9,8 +9,8 @@ import { FEES_CHECKED, FEES_YEAR, REGIONS, TRANSACTION_RATE, exampleOrder } from
 // as /etsy-fee-calculator, framed around profit, margin and pricing. Numbers
 // come from src/lib/etsyFees.ts.
 
-const title = `Etsy Profit Calculator: Real Profit and Margin per Order | MarginSnap`;
-const description = `Free Etsy profit calculator. Enter price, shipping and your costs and see every Etsy fee, your profit, your margin and the price that hits your target margin (${FEES_YEAR} fees).`;
+const title = `Etsy Profit Calculator: Margin per Order | MarginSnap`;
+const description = `Free Etsy profit calculator: enter price, shipping and costs to see every fee, your profit, your margin and the price for a target margin (${FEES_YEAR} fees).`;
 
 export const metadata: Metadata = {
   title,

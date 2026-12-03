@@ -25,7 +25,7 @@ import {
 // below follow it.
 
 const title = `Etsy Seller Fees ${FEES_YEAR}: Every Fee Explained | MarginSnap`;
-const description = `What Etsy charges sellers in ${FEES_YEAR}: listing fee, ${TRANSACTION_RATE}% transaction fee, payment processing by country, Offsite Ads and more, with a worked example and a free calculator.`;
+const description = `Every Etsy seller fee in ${FEES_YEAR}: listing, ${TRANSACTION_RATE}% transaction, payment processing by country, Offsite Ads and more, with a worked example and free calculator.`;
 
 export const metadata: Metadata = {
   title,

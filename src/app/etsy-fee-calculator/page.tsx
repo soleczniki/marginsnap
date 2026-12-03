@@ -11,9 +11,9 @@ import { FEES_CHECKED, FEES_YEAR } from "@/lib/etsyFees";
 // fee change, and update this table and EtsyFeeCalculator.tsx together.
 
 export const metadata: Metadata = {
-  title: `Etsy Fee Calculator ${FEES_YEAR}: Profit Per Sale After Fees | MarginSnap`,
+  title: `Etsy Fee Calculator ${FEES_YEAR}: Profit Per Sale | MarginSnap`,
   description:
-    "Free Etsy fee and profit calculator. Enter your price, shipping and costs to see transaction, payment processing, listing and Offsite Ads fees and what you really keep per sale.",
+    "Free Etsy fee calculator. Enter price, shipping and costs to see every fee and what you keep per sale: transaction, processing, listing and Offsite Ads.",
   alternates: { canonical: "https://www.marginsnap.app/etsy-fee-calculator" },
   openGraph: {
     title: `Etsy Fee Calculator ${FEES_YEAR}: Profit Per Sale After Fees`,

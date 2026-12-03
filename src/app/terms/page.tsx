@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | MarginSnap",
+  description:
+    "Terms of service for MarginSnap, the Etsy profit tracker: your account, subscription, acceptable use, liability and governing law.",
+  alternates: { canonical: "https://www.marginsnap.app/terms" },
+};
 
 // Sourced from MarginSnap_Terms_of_Service_DRAFT.md — keep the two in sync, or
 // better, delete the standalone .md once this page is the source of truth.

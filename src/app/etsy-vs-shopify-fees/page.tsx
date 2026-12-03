@@ -18,8 +18,8 @@ const SHOPIFY_CARD_PCT = 2.9;
 const SHOPIFY_CARD_FIXED = 0.3;
 const SHOPIFY_THIRD_PARTY_PCT = 2;
 
-const title = `Etsy vs Shopify Fees ${FEES_YEAR}: Which Costs Less Per Order? | MarginSnap`;
-const description = `Etsy vs Shopify fees compared with real numbers: Etsy's ${TRANSACTION_RATE}% transaction fee and listing fees against Shopify's monthly plan and card rates, with a break-even calculation.`;
+const title = `Etsy vs Shopify Fees ${FEES_YEAR}: Cost Per Order | MarginSnap`;
+const description = `Etsy vs Shopify fees on the same order: Etsy's ${TRANSACTION_RATE}% transaction fee and listing fee against Shopify's monthly plan and card rates, with a break-even point.`;
 
 export const metadata: Metadata = {
   title,

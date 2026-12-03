@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | MarginSnap",
+  description:
+    "How MarginSnap collects, uses and protects your data, including your Etsy shop data, cookies, retention and your rights under GDPR and CCPA.",
+  alternates: { canonical: "https://www.marginsnap.app/privacy" },
+};
 
 // Sourced from MarginSnap_Privacy_Policy_DRAFT.md — keep the two in sync, or
 // better, delete the standalone .md once this page is the source of truth.

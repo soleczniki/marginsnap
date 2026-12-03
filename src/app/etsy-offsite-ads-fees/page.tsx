@@ -15,7 +15,7 @@ import {
 // fees", "etsy offsite ads fee" and "etsy offsite ads opt out". Numbers come
 // from src/lib/etsyFees.ts (Etsy Fees & Payments Policy, re-checked monthly).
 
-const title = `Etsy Offsite Ads Fees ${FEES_YEAR}: ${OFFSITE_RATE}% or ${OFFSITE_RATE_LOW}%, Cap and Opt-Out | MarginSnap`;
+const title = `Etsy Offsite Ads Fees ${FEES_YEAR}: Rates, Cap, Opt-Out | MarginSnap`;
 const description = `How Etsy Offsite Ads fees work in ${FEES_YEAR}: ${OFFSITE_RATE}% or ${OFFSITE_RATE_LOW}% of the order, the ${OFFSITE_CAP} USD cap, who can opt out, and what an ad order does to your profit.`;
 
 export const metadata: Metadata = {

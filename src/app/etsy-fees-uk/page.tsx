@@ -23,7 +23,7 @@ import {
 // Etsy gives the listing fee in USD only, so no GBP figure is shown for it.
 
 const title = `Etsy Fees UK ${FEES_YEAR}: What UK Sellers Pay | MarginSnap`;
-const description = `What Etsy charges UK sellers in ${FEES_YEAR}: ${TRANSACTION_RATE}% transaction fee, ${REGIONS.uk.pp}% + ${REGIONS.uk.fixed.toFixed(2)} GBP payment processing, regulatory operating fee, Offsite Ads and VAT, with a worked example in pounds.`;
+const description = `Etsy fees for UK sellers in ${FEES_YEAR}: ${TRANSACTION_RATE}% transaction fee, ${REGIONS.uk.pp}% + ${REGIONS.uk.fixed.toFixed(2)} GBP processing, regulatory fee, Offsite Ads and VAT, with a worked example in pounds.`;
 
 export const metadata: Metadata = {
   title,
