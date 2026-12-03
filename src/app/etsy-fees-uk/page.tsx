@@ -63,7 +63,7 @@ export default function EtsyFeesUkPage() {
   const faq: { q: string; a: string }[] = [
     {
       q: "How much does Etsy take from a UK seller?",
-      a: `Before ads and VAT, about ${r2(TRANSACTION_RATE + uk.pp + regUk)}% of the order total (the item price plus postage the buyer pays) plus ${uk.fixed.toFixed(2)} GBP per order: the ${TRANSACTION_RATE}% transaction fee, the ${uk.pp}% payment processing fee and the ${regUk}% regulatory operating fee, plus ${uk.fixed.toFixed(2)} GBP processing per order and the ${LISTING_FEE_USD.toFixed(2)} USD listing fee.`,
+      a: `Before ads and VAT, about ${r2(TRANSACTION_RATE + uk.pp + regUk)}% of the order total (the item price plus postage the buyer pays), plus ${uk.fixed.toFixed(2)} GBP per order and the ${LISTING_FEE_USD.toFixed(2)} USD listing fee. That is the ${TRANSACTION_RATE}% transaction fee, the ${uk.pp}% payment processing fee and the ${regUk}% regulatory operating fee, plus the fixed ${uk.fixed.toFixed(2)} GBP processing fee.`,
     },
     {
       q: "What is the Etsy listing fee in pounds?",

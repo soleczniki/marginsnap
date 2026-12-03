@@ -276,7 +276,9 @@ export default function EtsySellerFeesPage() {
           {FEES_CHECKED}. It is not an official Etsy page. See also the{" "}
           <a href="/etsy-fee-calculator">Etsy fee calculator</a>, the{" "}
           <a href="/etsy-profit-calculator">Etsy profit calculator</a>, the <a href="/etsy-fees-uk">UK fees guide</a>{" "}
-          and the <a href="/etsy-offsite-ads-fees">Offsite Ads fees guide</a>.
+          the <a href="/etsy-offsite-ads-fees">Offsite Ads fees guide</a>, the{" "}
+          <a href="/etsy-vs-shopify-fees">Etsy vs Shopify fees</a> comparison and the{" "}
+          <a href="/etsy-vs-ebay-fees">Etsy vs eBay fees</a> comparison.
         </p>
       </main>
       <Footer />
