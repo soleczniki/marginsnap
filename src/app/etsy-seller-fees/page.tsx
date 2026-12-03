@@ -274,7 +274,9 @@ export default function EtsySellerFeesPage() {
         <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginTop: 28 }}>
           This guide is a free estimate from MarginSnap based on Etsy&rsquo;s published fee policies, last checked{" "}
           {FEES_CHECKED}. It is not an official Etsy page. See also the{" "}
-          <a href="/etsy-fee-calculator">Etsy fee calculator</a>.
+          <a href="/etsy-fee-calculator">Etsy fee calculator</a>, the{" "}
+          <a href="/etsy-profit-calculator">Etsy profit calculator</a>, the <a href="/etsy-fees-uk">UK fees guide</a>{" "}
+          and the <a href="/etsy-offsite-ads-fees">Offsite Ads fees guide</a>.
         </p>
       </main>
       <Footer />
