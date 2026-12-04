@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     description: "Every Etsy fee in plain language, with a worked example and a free profit calculator.",
     url: "https://www.marginsnap.app/etsy-seller-fees",
     type: "article",
+    images: ["/opengraph-image.png"],
   },
 };
 

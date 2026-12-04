@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     description: "The Offsite Ads fee, the cap, the opt-out rule and a worked example of what an ad order does to your profit.",
     url: "https://www.marginsnap.app/etsy-offsite-ads-fees",
     type: "article",
+    images: ["/opengraph-image.png"],
   },
 };
 

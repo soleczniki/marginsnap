@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description: "Every Etsy fee for UK sellers in plain language, with a worked example in pounds and a free profit calculator.",
     url: "https://www.marginsnap.app/etsy-fees-uk",
     type: "article",
+    images: ["/opengraph-image.png"],
   },
 };
 

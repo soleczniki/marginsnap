@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     description: "What each marketplace charges on the same order, with a worked example and a volume table.",
     url: "https://www.marginsnap.app/etsy-vs-ebay-fees",
     type: "article",
+    images: ["/opengraph-image.png"],
   },
 };
 

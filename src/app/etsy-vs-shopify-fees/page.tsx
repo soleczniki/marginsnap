@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     description: "What each platform charges per order, and the monthly order count where Shopify becomes cheaper.",
     url: "https://www.marginsnap.app/etsy-vs-shopify-fees",
     type: "article",
+    images: ["/opengraph-image.png"],
   },
 };
 

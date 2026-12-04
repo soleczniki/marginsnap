@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description: "Free calculator: Etsy fees, profit, margin and the price you need for a target margin.",
     url: "https://www.marginsnap.app/etsy-profit-calculator",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
 };
 

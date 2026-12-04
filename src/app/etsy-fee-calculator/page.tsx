@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description: "See what you really keep per Etsy sale after every fee. Free, no sign-up.",
     url: "https://www.marginsnap.app/etsy-fee-calculator",
     type: "website",
+    images: ["/opengraph-image.png"],
   },
 };
 
