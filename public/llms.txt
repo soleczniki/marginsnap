@@ -1,0 +1,24 @@
+# MarginSnap
+
+> MarginSnap is an Etsy profit tracker. It connects to an Etsy shop and shows real profit per order, product and period after Etsy fees, shipping and the seller's own costs. 30-day free trial, no card needed, then 9.99 USD per month.
+
+MarginSnap also publishes free Etsy fee tools and guides. Fee figures are taken from Etsy's own Fees & Payments Policy and re-checked monthly.
+
+## Free tools and fee guides
+
+- [Etsy fee calculator](https://www.marginsnap.app/etsy-fee-calculator): enter price, shipping and costs to see every fee and the profit on one order, in any currency.
+- [Etsy seller fees guide](https://www.marginsnap.app/etsy-seller-fees): listing, transaction, payment processing and Offsite Ads fees explained with a worked example.
+- [Etsy profit calculator](https://www.marginsnap.app/etsy-profit-calculator): profit, margin and the price needed for a target margin.
+- [Etsy fees in the UK](https://www.marginsnap.app/etsy-fees-uk): the UK payment processing rate and a worked example in GBP.
+- [Etsy Offsite Ads fees](https://www.marginsnap.app/etsy-offsite-ads-fees): the 15% and 12% rates, the 100 USD cap, who can opt out.
+- [Etsy vs Shopify fees](https://www.marginsnap.app/etsy-vs-shopify-fees): cost per order on both platforms and the break-even point.
+- [Etsy vs eBay fees](https://www.marginsnap.app/etsy-vs-ebay-fees): cost per sale on both platforms.
+
+## Product
+
+- [MarginSnap home page](https://www.marginsnap.app/): what the app does and how to start the free trial.
+
+## Legal
+
+- [Privacy policy](https://www.marginsnap.app/privacy)
+- [Terms of service](https://www.marginsnap.app/terms)
